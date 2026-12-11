@@ -1,3 +1,11 @@
+## 0.25.0 (December 11th, 2026)
+- Adds three resources for cloud provisioning in CyberArk Certificate Manager, SaaS and Palo Alto Networks Next-Gen Trust Security (NGTS) ([#223](https://github.com/Venafi/terraform-provider-venafi/pull/223)):
+  - `venafi_cloud_provider` manages the connection to an AWS, Azure or GCP account.
+  - `venafi_cloud_provider_validation` checks that the platform can reach that account.
+  - `venafi_cloud_keystore` manages an AWS Certificate Manager region, an Azure Key Vault or a Google Cloud Certificate Manager location.
+- Builds with Go 1.27.4, which fixes GO-2026-6859 in `net/http`.
+- Updates the VCert SDK to v5.15.0.
+
 ## 0.24.2 (November 10th, 2026)
 - Builds with Go 1.27.3. Earlier Go versions accept certificate chains from the compromised eMudhra intermediate CAs; Go 1.27.3 rejects them, so the provider no longer trusts TLS servers presenting those chains.
 - Updates the VCert SDK to v5.14.0.
