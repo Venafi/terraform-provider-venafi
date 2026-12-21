@@ -255,12 +255,12 @@ output "cert_private_key_tpp" {
 
 resource "venafi_certificate" "token_certificate" {
   provider    = venafi.tpp_token
-  common_name = "tpp-${random_string.cn.result}.venafi.example.com"
+  common_name = "tpp-token-${random_string.cn.result}.venafi.example.com"
   algorithm   = "RSA"
   rsa_bits    = "2048"
   san_dns = [
-    "tpp-${random_string.cn.result}-web01.example.com",
-    "tpp-${random_string.cn.result}-web02.example.com",
+    "tpp-token-${random_string.cn.result}-web01.example.com",
+    "tpp-token-${random_string.cn.result}-web02.example.com",
   ]
   san_ip = [
     "10.1.1.1",
